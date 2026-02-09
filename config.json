@@ -1,0 +1,64 @@
+{
+  "request": {
+    "timeout_seconds": 20,
+    "max_attempts": 3,
+    "backoff_base_seconds": 1.0
+  },
+  "defaults": {
+    "topk": 5,
+    "user_agent": "anime-character-candidate/1.0"
+  },
+  "providers": {
+    "trace_moe": {
+      "enabled": true,
+      "max_matches": 5
+    },
+    "saucenao": {
+      "enabled": true,
+      "numres": 8,
+      "min_similarity": 45.0
+    },
+    "iqdb": {
+      "enabled": true,
+      "min_similarity": 35.0,
+      "max_hits": 8
+    },
+    "ascii2d": {
+      "enabled": false,
+      "max_hits": 5
+    },
+    "anilist": {
+      "enabled": true,
+      "cast_limit": 20
+    },
+    "danbooru": {
+      "enabled": true,
+      "max_posts": 8
+    },
+    "yande": {
+      "enabled": true,
+      "max_posts": 5,
+      "max_tag_checks": 40
+    },
+    "gelbooru": {
+      "enabled": true,
+      "max_posts": 5
+    }
+  },
+  "policy": {
+    "trace_high": 0.9,
+    "trace_mid": 0.75,
+    "source_high": 80.0,
+    "source_mid": 60.0,
+    "require_title_agreement": true,
+    "require_consensus_providers": 1,
+    "cold_start_window_days": 30,
+    "weak_evidence_policy": "abstain"
+  },
+  "vision_fallback": {
+    "mode": "off",
+    "model": "gpt-4.1-mini",
+    "max_confidence": 55,
+    "timeout_seconds": 25
+  }
+}
